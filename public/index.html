@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoMart Premium Store</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <h1>🛒 NeoMart</h1>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+
+            <button onclick="toggleTheme()">
+            🌙 Theme
+            </button>
+
+            <a href="cart.html">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </a>
+            <span id="welcomeUser"></span>
+
+            <button id="logoutBtn" onclick="logoutUser()">
+            Logout
+            </button>
+
+            <a href="wishlist.html">
+                ❤️ Wishlist (<span id="wishlistCount">0</span>)
+            </a>
+
+            <a href="reviews.html">Reviews</a>
+
+            <a href="admin.html">Admin</a>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+        🔥 Mega Sale - Up To 50% OFF
+        </div>
+
+        <h1>Premium Shopping Experience</h1>
+
+        <p>
+            Discover the latest gadgets,
+            fashion, electronics and more.
+        </p>
+
+        <button onclick="window.scrollTo(0,700)">
+            Shop Now
+        </button>
+
+    </section>
+
+    <!-- Category Filter -->
+    <div style="text-align:center; margin:20px;">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Home Appliances">Home Appliances</option>
+        </select>
+
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search products..."
+        >
+
+    </div>
+    <section class="stats">
+
+    <div>
+        <h2>40+</h2>
+        <p>Products</p>
+    </div>
+
+    <div>
+        <h2>1000+</h2>
+        <p>Customers</p>
+    </div>
+
+    <div>
+        <h2>500+</h2>
+        <p>Orders</p>
+    </div>
+
+    </section>
+
+    <!-- Products -->
+    <section>
+
+        <div class="offer-banner">
+        🎉 Use Coupon <b>WELCOME10</b> and get 10% OFF
+        </div>
+
+        <h2 class="section-title">
+            🔥 Featured Products
+        </h2>
+
+        <div
+            id="products"
+            class="products">
+        </div>
+
+    </section>
+
+    <!-- PRODUCT POPUP MODAL -->
+    <div id="productModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close">&times;</span>
+
+            <img id="modalImage" src="" alt="Product">
+
+            <h2 id="modalName"></h2>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ <span>(4.8)</span>
+            </div>
+
+            <p id="modalPrice"></p>
+
+            <p id="modalDescription">
+                Premium quality product with fast delivery.
+            </p>
+
+            <button id="modalCartBtn">
+                🛒 Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>NeoMart Premium Store</h3>
+
+        <p>
+            © 2026 NeoMart.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

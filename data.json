@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1780902569195,
+    "name": "Laptop",
+    "price": 50000,
+    "description": "Gaming laptop"
+  },
+  {
+    "id": 1780902864905,
+    "name": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": 1780906050616,
+    "name": "iPhone 15",
+    "price": 120000,
+    "description": "Apple latest phone"
+  }
+]

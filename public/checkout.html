@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NeoMart Checkout</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h1>🛒 NeoMart Checkout</h1>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+    </div>
+
+</nav>
+
+<div class="checkout-container">
+
+    <h2>📦 Checkout Details</h2>
+
+    <form id="checkoutForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="address"
+            placeholder="Address"
+            required
+        >
+
+        <input
+            type="text"
+            id="city"
+            placeholder="City"
+            required
+        >
+
+        <input
+            type="text"
+            id="phone"
+            placeholder="Phone Number"
+            required
+        >
+
+        <h2>🛒 Order Summary</h2>
+
+        <div id="checkoutItems"></div>
+
+        <h3 id="totalPrice">
+            Total: ₹0
+        </h3>
+
+        <input
+            type="text"
+            id="couponCode"
+            placeholder="Enter Coupon Code"
+        >
+
+        <button
+            type="button"
+            onclick="applyCoupon()"
+        >
+            🎟 Apply Coupon
+        </button>
+
+        <br><br>
+
+        <button type="submit">
+            💳 Place Order
+        </button>
+
+    </form>
+
+</div>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<body>
+
+<h1>🛒 NeoMart Admin Dashboard</h1>
+
+<hr>
+
+<h2 id="users">Users: Loading...</h2>
+
+<h2 id="products">Products: Loading...</h2>
+
+<hr>
+
+<h3>Add New Product</h3>
+
+<input type="text" id="name" placeholder="Product Name">
+
+<input type="number" id="price" placeholder="Price">
+
+<input type="text" id="image" placeholder="Image URL">
+
+<button onclick="addProduct()">
+Add Product
+</button>
+<hr>
+
+<h2>All Products</h2>
+
+<div id="productList"></div>
+
+<script>
+
+if(localStorage.getItem("email") !== "admin@neomart.com"){
+    alert("Access Denied");
+    window.location.href="index.html";
+}
+
+async function loadStats(){
+
+    const res =
+        await fetch("/api/admin/stats");
+
+    const data =
+        await res.json();
+
+    document.getElementById("users").innerText =
+        "Users: " + data.users;
+
+    document.getElementById("products").innerText =
+        "Products: " + data.products;
+}
+
+loadStats();
+
+</script>
+
+<script src="js/admin.js"></script>
+
+</body>
