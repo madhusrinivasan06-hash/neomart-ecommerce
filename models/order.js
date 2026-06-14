@@ -6,7 +6,8 @@ const OrderSchema = new mongoose.Schema({
         ref: "User",
         required: true
     },
-    items: [
+
+    products: [
         {
             productId: {
                 type: mongoose.Schema.Types.ObjectId,
@@ -15,18 +16,22 @@ const OrderSchema = new mongoose.Schema({
             quantity: Number
         }
     ],
+
     totalAmount: {
         type: Number,
         required: true
     },
+
     status: {
         type: String,
-        default: "Placed"
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
+        default: "Pending"
     }
+
+}, {
+    timestamps: true
 });
 
-module.exports = mongoose.model("Order", OrderSchema);
+module.exports = mongoose.model(
+    "Order",
+    OrderSchema
+);

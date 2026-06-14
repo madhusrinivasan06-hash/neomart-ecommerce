@@ -1,52 +1,68 @@
 const express = require("express");
 const router = express.Router();
+const Cart = require("../models/Cart");
 
-const auth = require("../middleware/authMiddleware");
+// Add to Cart
+router.post("/", async (req, res) => {
+    try {
+        const cartItem = new Cart(req.body);
 
-// temporary cart (simple version for now)
-let carts = {};
+        await cartItem.save();
 
-// ADD TO CART
-router.post("/add", auth, (req, res) => {
-    const userId = req.user.userId;
-    const { productId } = req.body;
+        res.status(201).json({
+            success: true,
+            cartItem
+        });
 
-    if (!carts[userId]) {
-        carts[userId] = [];
+    } catch (err) {
+        res.status(500).json({
+            success: false,
+            message: err.message
+        });
+    }
+});
+
+// Get User Cart
+router.get("/:userId", async (req, res) => {
+    try {
+
+        const cart = await Cart.find({
+            userId: req.params.userId
+        }).populate("productId");
+
+        res.json(cart);
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
+    }
+});
+
+// Remove Item
+router.delete("/:id", async (req, res) => {
+
+    try {
+
+        await Cart.findByIdAndDelete(
+            req.params.id
+        );
+
+        res.json({
+            success: true,
+            message: "Item removed"
+        });
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
     }
 
-    carts[userId].push({ productId, quantity: 1 });
-
-    res.json({
-        message: "Added to cart",
-        cart: carts[userId]
-    });
-});
-
-// GET CART
-router.get("/", auth, (req, res) => {
-    const userId = req.user.userId;
-
-    res.json({
-        cart: carts[userId] || []
-    });
-});
-
-// REMOVE ITEM
-router.post("/remove", auth, (req, res) => {
-    const userId = req.user.userId;
-    const { productId } = req.body;
-
-    if (!carts[userId]) return res.json({ cart: [] });
-
-    carts[userId] = carts[userId].filter(
-        item => item.productId !== productId
-    );
-
-    res.json({
-        message: "Removed",
-        cart: carts[userId]
-    });
 });
 
 module.exports = router;

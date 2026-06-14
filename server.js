@@ -8,6 +8,7 @@ require("dotenv").config();
 
 const User = require("./models/User");
 const Product = require("./models/Product");
+const auth = require("./middleware/auth");
 
 const app = express();
 
@@ -56,6 +57,26 @@ app.get("/api", (req, res) => {
 });
 
 // ======================
+// GET ALL USERS (TEST)
+// ======================
+
+app.get("/api/users", async (req, res) => {
+    try {
+        const users = await User.find();
+
+        res.json(users);
+
+    } catch (err) {
+
+        res.status(500).json({
+            success: false,
+            message: err.message
+        });
+
+    }
+});
+
+// ======================
 // REGISTER
 // ======================
 
@@ -94,8 +115,7 @@ app.post("/api/register", async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message:
-                "Registration Successful"
+            message: "Registration Successful"
         });
 
     } catch (err) {
@@ -108,18 +128,6 @@ app.post("/api/register", async (req, res) => {
         });
 
     }
-
-});
-
-// ======================
-// LOGIN TEST
-// ======================
-
-app.get("/api/login", (req, res) => {
-
-    res.send(
-        "Login endpoint exists. Use POST request."
-    );
 
 });
 
@@ -158,8 +166,7 @@ app.post("/api/login", async (req, res) => {
 
             return res.status(400).json({
                 success: false,
-                message:
-                    "Invalid credentials"
+                message: "Invalid credentials"
             });
 
         }
@@ -179,7 +186,8 @@ app.post("/api/login", async (req, res) => {
             message: "Login successful",
             token,
             email: user.email,
-            username: user.username
+            username: user.username,
+            userId: user._id
         });
 
     } catch (err) {
@@ -196,35 +204,39 @@ app.post("/api/login", async (req, res) => {
 });
 
 // ======================
-// ADMIN STATS
+// ADMIN STATS (PROTECTED)
 // ======================
 
-app.get("/api/admin/stats", async (req, res) => {
+app.get(
+    "/api/admin/stats",
+    auth,
+    async (req, res) => {
 
-    try {
+        try {
 
-        const userCount =
-            await User.countDocuments();
+            const userCount =
+                await User.countDocuments();
 
-        const productCount =
-            await Product.countDocuments();
+            const productCount =
+                await Product.countDocuments();
 
-        res.json({
-            success: true,
-            users: userCount,
-            products: productCount
-        });
+            res.json({
+                success: true,
+                users: userCount,
+                products: productCount
+            });
 
-    } catch (err) {
+        } catch (err) {
 
-        res.status(500).json({
-            success: false,
-            message: err.message
-        });
+            res.status(500).json({
+                success: false,
+                message: err.message
+            });
+
+        }
 
     }
-
-});
+);
 
 // ======================
 // HEALTH CHECK
@@ -241,18 +253,17 @@ app.get("/api/health", (req, res) => {
 });
 
 // ======================
-// DATABASE
+// DATABASE CONNECTION
 // ======================
 
 mongoose
 .connect(
+    process.env.MONGO_URI ||
     "mongodb://127.0.0.1:27017/neomart"
 )
 .then(() => {
 
-    console.log(
-        "✅ MongoDB Connected"
-    );
+    console.log("✅ MongoDB Connected");
 
     const PORT =
         process.env.PORT || 5000;
